@@ -17,12 +17,12 @@
     display: none !important;
 }
 
-/* LOGIN SPIDER-MAN */
 body {
     font-family: Arial, sans-serif;
     min-height: 100vh;
 }
 
+/* LOGIN SPIDER-MAN */
 .login-page {
     min-height: 100vh;
     display: flex;
@@ -199,12 +199,6 @@ body {
     opacity: 0.9;
 }
 
-.container footer {
-    margin-top: 30px;
-    font-size: 13px;
-    color: #aaa;
-}
-
 /* CLOSE HALAMAN UTAMA */
 .main-close {
     position: absolute;
@@ -230,10 +224,10 @@ body {
     transform: rotate(90deg);
 }
 
-/* HALAMAN KOSONG */
-.blank-page {
-    min-height: 100vh;
-    background: white;
+.container footer {
+    margin-top: 30px;
+    font-size: 13px;
+    color: #aaa;
 }
 
 /* ANIMASI */
@@ -280,7 +274,8 @@ body {
         <form onsubmit="login(event)">
             <div class="input-box">
                 <input type="text" id="username"
-                placeholder="Enter Username" autocomplete="off" required>
+                placeholder="Enter Username"
+                autocomplete="off" required>
             </div>
 
             <div class="input-box">
@@ -292,7 +287,6 @@ body {
         </form>
 
         <p class="login-footer">YOUR FRIENDLY NEIGHBORHOOD</p>
-
     </div>
 </section>
 
@@ -328,12 +322,10 @@ body {
     </div>
 </section>
 
-<!-- LAYAR KOSONG -->
-<section id="blankPage" class="blank-page" hidden></section>
-
 <script>
 const PASSWORD = "2585";
 
+/* LOGIN */
 function login(event) {
     event.preventDefault();
 
@@ -354,18 +346,21 @@ function login(event) {
     document.getElementById("mainPage").hidden = false;
 }
 
+/* CLOSE LOGIN - KELUAR WEBSITE */
 function closeLogin() {
-    document.getElementById("loginPage").hidden = true;
-    document.getElementById("mainPage").hidden = true;
-    document.getElementById("blankPage").hidden = false;
+    window.location.replace("about:blank");
 }
 
+/* CLOSE HALAMAN UTAMA - KEMBALI LOGIN */
 function closeMain() {
     document.getElementById("mainPage").hidden = true;
     document.getElementById("loginPage").hidden = false;
+
     document.getElementById("password").value = "";
+    document.getElementById("username").value = "";
 }
 </script>
 
 </body>
 </html>
+
