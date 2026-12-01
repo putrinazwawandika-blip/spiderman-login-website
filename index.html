@@ -1,0 +1,371 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spider-Man Login</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* LOGIN SPIDER-MAN */
+body {
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+}
+
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    color: white;
+    background:
+        radial-gradient(circle at top, #263d70, transparent 45%),
+        linear-gradient(145deg, #050812, #101d38, #8c111e);
+}
+
+.login-container {
+    position: relative;
+    width: 100%;
+    max-width: 370px;
+    padding: 40px 28px;
+    border-radius: 24px;
+    background: rgba(9, 14, 28, 0.96);
+    border: 1px solid rgba(255,255,255,0.15);
+    box-shadow: 0 0 35px rgba(220,20,40,0.3);
+    text-align: center;
+}
+
+.spider {
+    font-size: 65px;
+    margin-bottom: 10px;
+    animation: float 3s ease-in-out infinite;
+}
+
+.login-container h1 {
+    color: #ff3348;
+    font-size: 32px;
+    letter-spacing: 5px;
+}
+
+.subtitle {
+    color: #a8c8ff;
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin: 12px 0 28px;
+}
+
+.input-box {
+    margin-bottom: 15px;
+}
+
+.login-container input {
+    width: 100%;
+    padding: 15px;
+    background: #111c31;
+    color: white;
+    border: 1px solid #35496c;
+    border-radius: 10px;
+    outline: none;
+    font-size: 14px;
+}
+
+.login-container input:focus {
+    border-color: #ed263b;
+    box-shadow: 0 0 10px #ed263b55;
+}
+
+.login-btn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #b81428, #f13145);
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.login-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 15px #e52d3e66;
+}
+
+.close-btn {
+    position: absolute;
+    top: 12px;
+    right: 15px;
+    width: 36px;
+    height: 36px;
+    background: #242c3d;
+    border: none;
+    border-radius: 50%;
+    color: white;
+    font-size: 25px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+}
+
+.close-btn:hover {
+    background: #c91e32;
+}
+
+.login-footer {
+    margin-top: 25px;
+    color: #7e90ad;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+/* HALAMAN UTAMA */
+.main-page {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #dbeafe, #f3e8ff);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+}
+
+.container {
+    position: relative;
+    background: white;
+    padding: 40px;
+    border-radius: 25px;
+    width: 100%;
+    max-width: 800px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.container h1 {
+    color: #5b4b9a;
+    margin-bottom: 10px;
+}
+
+.container p {
+    color: #777;
+    margin-bottom: 30px;
+}
+
+.menu {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.menu a {
+    text-decoration: none;
+    padding: 20px;
+    border-radius: 15px;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.menu a:nth-child(1) {
+    background: #8b5cf6;
+}
+
+.menu a:nth-child(2) {
+    background: #3b82f6;
+}
+
+.menu a:nth-child(3) {
+    background: #ec4899;
+}
+
+.menu a:hover {
+    transform: translateY(-4px);
+    opacity: 0.9;
+}
+
+.container footer {
+    margin-top: 30px;
+    font-size: 13px;
+    color: #aaa;
+}
+
+/* CLOSE HALAMAN UTAMA */
+.main-close {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 50%;
+    background: #f1eafe;
+    color: #68559a;
+    font-size: 25px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: 0.3s;
+}
+
+.main-close:hover {
+    background: #ec4899;
+    color: white;
+    transform: rotate(90deg);
+}
+
+/* HALAMAN KOSONG */
+.blank-page {
+    min-height: 100vh;
+    background: white;
+}
+
+/* ANIMASI */
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+/* RESPONSIVE */
+@media (max-width: 480px) {
+    .container {
+        padding: 35px 22px;
+    }
+
+    .container h1 {
+        font-size: 27px;
+    }
+
+    .menu a {
+        padding: 18px;
+        font-size: 16px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<section class="login-page" id="loginPage">
+    <div class="login-container">
+
+        <button class="close-btn" type="button" onclick="closeLogin()">×</button>
+
+        <div class="spider">🕷️</div>
+
+        <h1>SPIDER-MAN</h1>
+        <p class="subtitle">WELCOME TO NEW YORK</p>
+
+        <form onsubmit="login(event)">
+            <div class="input-box">
+                <input type="text" id="username"
+                placeholder="Enter Username" autocomplete="off" required>
+            </div>
+
+            <div class="input-box">
+                <input type="password" id="password"
+                placeholder="Enter Password" required>
+            </div>
+
+            <button class="login-btn" type="submit">LOGIN</button>
+        </form>
+
+        <p class="login-footer">YOUR FRIENDLY NEIGHBORHOOD</p>
+
+    </div>
+</section>
+
+<!-- HALAMAN UTAMA -->
+<section class="main-page" id="mainPage" hidden>
+    <div class="container">
+
+        <button class="main-close" type="button" onclick="closeMain()">×</button>
+
+        <h1>Halaman Utama</h1>
+        <p>Silakan pilih website yang ingin dibuka</p>
+
+        <div class="menu">
+
+            <a href="https://canva.link/d13v6ngxbtqaa5n"
+            target="_blank" rel="noopener noreferrer">
+            📄 Website 1
+            </a>
+
+            <a href="https://canva.link/6o9yy7sl98dtz3e"
+            target="_blank" rel="noopener noreferrer">
+            💻 Website 2
+            </a>
+
+            <a href="https://putrinazwawandika-blip.github.io/Xii-5tugas-cv/"
+            target="_blank" rel="noopener noreferrer">
+            📊 Website 3
+            </a>
+
+        </div>
+
+        <footer>© 2026 | Portofolio &amp; Dokumen</footer>
+    </div>
+</section>
+
+<!-- LAYAR KOSONG -->
+<section id="blankPage" class="blank-page" hidden></section>
+
+<script>
+const PASSWORD = "2585";
+
+function login(event) {
+    event.preventDefault();
+
+    const username = document.getElementById("username").value.trim();
+    const password = document.getElementById("password").value;
+
+    if (!username) {
+        alert("Username harus diisi!");
+        return;
+    }
+
+    if (password !== PASSWORD) {
+        alert("Password salah!");
+        return;
+    }
+
+    document.getElementById("loginPage").hidden = true;
+    document.getElementById("mainPage").hidden = false;
+}
+
+function closeLogin() {
+    document.getElementById("loginPage").hidden = true;
+    document.getElementById("mainPage").hidden = true;
+    document.getElementById("blankPage").hidden = false;
+}
+
+function closeMain() {
+    document.getElementById("mainPage").hidden = true;
+    document.getElementById("loginPage").hidden = false;
+    document.getElementById("password").value = "";
+}
+</script>
+
+</body>
+</html>
